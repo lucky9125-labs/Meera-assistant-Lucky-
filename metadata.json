@@ -1,0 +1,6 @@
+{
+  "name": "Meera — Android Voice Assistant Studio",
+  "description": "Interactive Hindi and English voice assistant companion with animated avatar states, Gemini structured intent routing, and a complete downloadable Android Studio Kotlin project.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

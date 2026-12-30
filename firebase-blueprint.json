@@ -1,0 +1,142 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private Google-authenticated user profile and assistant preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name from Google account.",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified Gmail/Google email address (PII).",
+          "maxLength": 160
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Google account avatar URL.",
+          "maxLength": 500
+        },
+        "language": {
+          "type": "string",
+          "enum": ["auto", "hi-IN", "en-IN", "en-US"]
+        },
+        "voiceEngine": {
+          "type": "string",
+          "enum": ["gemini", "browser"]
+        },
+        "geminiVoice": {
+          "type": "string",
+          "enum": ["Kore", "Zephyr"]
+        },
+        "emotionPreset": {
+          "type": "string",
+          "enum": ["auto", "cheerful", "warm", "calm", "excited"]
+        },
+        "modelPreset": {
+          "type": "string",
+          "enum": ["fast", "balanced", "demo"]
+        },
+        "autoSpeak": {
+          "type": "boolean"
+        },
+        "wakeWordEnabled": {
+          "type": "boolean"
+        },
+        "characterVisual": {
+          "type": "string",
+          "enum": ["robot", "portrait"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "photoURL",
+        "language",
+        "voiceEngine",
+        "geminiVoice",
+        "emotionPreset",
+        "modelPreset",
+        "autoSpeak",
+        "wakeWordEnabled",
+        "characterVisual",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Single user or assistant message saved in the user's private transcript.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching parent userId.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"]
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["QA", "ACTION", "ERROR", "NONE"]
+        },
+        "clientTimestamp": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "role",
+        "text",
+        "language",
+        "mode",
+        "clientTimestamp",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Private user profile and assistant preferences keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": { "$ref": "ChatMessage" },
+      "description": "Private conversation history messages owned by the parent user."
+    }
+  }
+}
